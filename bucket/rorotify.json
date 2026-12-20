@@ -1,0 +1,41 @@
+{
+    "version": "0.2.0",
+    "description": "Native Spotify desktop client built with Rust and GPUI.",
+    "homepage": "https://github.com/gymynnym/rorotify",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gymynnym/rorotify/releases/download/client-v0.2.0/rorotify-client-v0.2.0-windows-x64.zip",
+            "hash": "6abc98e683b22ae390de66ba3014094b963bd8143a82d9200976ccca0c6baf27"
+        }
+    },
+    "bin": "rorotify.exe",
+    "shortcuts": [
+        [
+            "rorotify.exe",
+            "Rorotify"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/gymynnym/rorotify/releases?per_page=100",
+        "script": [
+            "$releases = $page | ConvertFrom-Json",
+            "$releases |",
+            "    Where-Object { !$_.draft -and !$_.prerelease -and $_.tag_name -match '^client-v\\d+\\.\\d+\\.\\d+$' } |",
+            "    ForEach-Object { $_.tag_name -replace '^client-v', '' } |",
+            "    Sort-Object { [version]$_ } -Descending |",
+            "    Select-Object -First 1"
+        ],
+        "regex": "^(\\d+\\.\\d+\\.\\d+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gymynnym/rorotify/releases/download/client-v$version/rorotify-client-v$version-windows-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
