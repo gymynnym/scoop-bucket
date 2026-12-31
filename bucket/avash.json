@@ -1,16 +1,16 @@
 {
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "Go CLI program and GitHub Action that updates your Gravatar avatar automatically based on configured events.",
     "homepage": "https://github.com/gymynnym/avash",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gymynnym/avash/releases/download/v0.2.1/avash_v0.2.1_windows_amd64.zip",
-            "hash": "17d272422479e28bd25bcb13d33c9226a76760e0bb0cc98fd9aed333b52e044c"
+            "url": "https://github.com/gymynnym/avash/releases/download/v0.2.2/avash_v0.2.2_windows_amd64.zip",
+            "hash": "d56bd89203895bb3cbdf058ff5946e70bfbb9a2e63e7b1b61f28041297f1c256"
         },
         "arm64": {
-            "url": "https://github.com/gymynnym/avash/releases/download/v0.2.1/avash_v0.2.1_windows_arm64.zip",
-            "hash": "05044f181a747713fce481d31c04cc22a09fd3cb7eb0ba62a2cbe668a727b757"
+            "url": "https://github.com/gymynnym/avash/releases/download/v0.2.2/avash_v0.2.2_windows_arm64.zip",
+            "hash": "57ad9ad613b2b42b4867d413f9edd9c8da6a2296ca1402337e9c63d64c974b1a"
         }
     },
     "bin": "avash.exe",
